@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuleshov 制片厂 · 生产流程可视化</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════ 顶栏：标题 / 项目切换 / HUD ══════════ -->
+<header id="topbar">
+  <div class="brand"><svg class="ic brand-ic" viewBox="0 0 24 24"><path d="M3 9.5h18V19a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19V9.5z M2.7 4.7l16.5-2.4 1.2 4.4-16.5 2.4z"/></svg> Kuleshov 制片厂</div>
+  <div id="hud">
+    <div class="hud-item hud-budget" title="预算电表：已花 / 上限">
+      <span class="hud-label">预算</span>
+      <div class="meter"><div class="meter-fill" id="hudBudgetFill"></div></div>
+      <span class="hud-value" id="hudBudgetText">$0.00</span>
+    </div>
+    <div class="hud-item" title="当前阶段">
+      <span class="hud-label">阶段</span>
+      <span class="hud-value" id="hudStage">—</span>
+    </div>
+    <div class="hud-item" title="事件进度">
+      <span class="hud-label">事件</span>
+      <span class="hud-value" id="hudCounter">0 / 0</span>
+    </div>
+    <div class="hud-item" title="当前事件日期">
+      <span class="hud-label">日期</span>
+      <span class="hud-value" id="hudDate">—</span>
+    </div>
+  </div>
+  <button id="panelToggle" title="打开 / 收起详情面板"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4.5h6.5a2.5 2.5 0 0 1 1.5.6 2.5 2.5 0 0 1 1.5-.6H20V19h-6.5a2.5 2.5 0 0 0-1.5.6 2.5 2.5 0 0 0-1.5-.6H4V4.5z"/></svg> 详情</button>
+</header>
+
+<!-- ══════════ 主区：厂区画布 + 详情面板 ══════════ -->
+<main id="main">
+  <div id="stageWrap">
+    <canvas id="factory"></canvas>
+    <div id="canvasHint">拖拽平移 · 滚轮缩放 · 点击房间 / 镜头 / 蓝图台</div>
+    <div id="circuitBadge" class="hidden">
+      电路视图 · <span class="chip" id="circuitFieldChip"></span>
+      <button id="circuitClose" title="退出电路视图">✕</button>
+    </div>
+  </div>
+  <aside id="panel" class="collapsed">
+    <button id="panelClose" title="收起面板">✕</button>
+    <div id="panelBody"><!-- 面板内容由 app.js 渲染 --></div>
+  </aside>
+</main>
+
+<!-- ══════════ 底部：解说条 + 时间轴 + 走带控制 ══════════ -->
+<footer id="bottombar">
+  <div id="narration">
+    <div id="narrMain">
+      <div id="narrTitle" class="narr-title">拖时间轴或按 ▶ 开始回放这条片的生产历史</div>
+      <div id="narrDetail" class="narr-detail"></div>
+    </div>
+    <div id="narrDiffs" class="narr-diffs"></div>
+  </div>
+  <div id="transport">
+    <div id="transportButtons">
+      <button id="btnStart" title="回到开工前 (k=-1)">⏮</button>
+      <button id="btnPrev" title="上一事件 (←)">◂</button>
+      <button id="btnPlay" title="播放 / 暂停 (空格)">▶</button>
+      <button id="btnNext" title="下一事件 (→)">▸</button>
+      <div id="speedGroup" title="播放速度">
+        <button data-speed="0.5">0.5×</button>
+        <button data-speed="1" class="on">1×</button>
+        <button data-speed="2">2×</button>
+        <button data-speed="4">4×</button>
+      </div>
+    </div>
+    <div id="timelineWrap">
+      <canvas id="timeline"></canvas>
+      <div id="timelineTip" class="hidden"></div>
+    </div>
+    <div id="stageJumps"><!-- 12 阶段直达按钮，app.js 生成 --></div>
+  </div>
+</footer>
+
+<!-- 数据层 → 辞典（可缺席）→ 逻辑层 → 绘制层 → 交互层 -->
+<script src="data.js"></script>
+<script src="dictionary.js"></script>
+<script src="icons.js"></script>
+<script src="model.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
